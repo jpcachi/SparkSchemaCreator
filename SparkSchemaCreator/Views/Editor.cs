@@ -55,9 +55,13 @@ namespace SparkSchemaCreator
 
         private void ReleaseEditor()
         {
+            
+            fastColoredTextBox1.TextChanged -= FastColoredTextBox1_TextChanged;
+            fastColoredTextBox1.DragDrop -= Editor_DragDrop;
+            fastColoredTextBox1.DragEnter -= Editor_DragEnter;
+
             fastColoredTextBox1.Clear();
             fastColoredTextBox1.Dispose();
-            GC.Collect();
         }
 
         private static string StripWhiteSpacesAndQuotes(string text)
@@ -121,7 +125,7 @@ namespace SparkSchemaCreator
             }
         }
 
-        private void Editor_Paint(object sender, PaintEventArgs e)
+        private void Editor_Paint(object? sender, PaintEventArgs e)
         {
             using (Brush b = new SolidBrush(Color.FromArgb(246, 248, 250)))
             {
@@ -133,7 +137,7 @@ namespace SparkSchemaCreator
             e.Graphics.DrawLine(p, ClientRectangle.Left, ClientRectangle.Bottom - 55, ClientRectangle.Right, ClientRectangle.Bottom - 55);
         }
 
-        private void TextBox1_DragEnter(object sender, DragEventArgs e)
+        private void TextBox1_DragEnter(object? sender, DragEventArgs e)
         {
             if (e.Data?.GetDataPresent(DataFormats.FileDrop, false) == true)
             {
@@ -141,7 +145,7 @@ namespace SparkSchemaCreator
             }
         }
 
-        private void TextBox1_DragDrop(object sender, DragEventArgs e)
+        private void TextBox1_DragDrop(object? sender, DragEventArgs e)
         {
             if (e.Data?.GetData(DataFormats.FileDrop) is string[] files && files.Length > 0)
             {
@@ -158,18 +162,18 @@ namespace SparkSchemaCreator
             }
         }
 
-        private void FastColoredTextBox1_TextChanged(object sender, Controls.FastColoredTextBox.TextChangedEventArgs e)
+        private void FastColoredTextBox1_TextChanged(object? sender, Controls.FastColoredTextBox.TextChangedEventArgs e)
         {
             button1.Enabled = !string.IsNullOrWhiteSpace(fastColoredTextBox1.Text);
         }
 
-        private void Editor_DragEnter(object sender, DragEventArgs e)
+        private void Editor_DragEnter(object? sender, DragEventArgs e)
         {
             if (e.Data != null && e.Data.GetDataPresent(DataFormats.FileDrop, false))
                 e.Effect = DragDropEffects.All;
         }
 
-        private void Editor_DragDrop(object sender, DragEventArgs e)
+        private void Editor_DragDrop(object? sender, DragEventArgs e)
         {
             if (e.Data != null && e.Data.GetData(DataFormats.FileDrop) is string[] files && files.Length > 0)
             {
