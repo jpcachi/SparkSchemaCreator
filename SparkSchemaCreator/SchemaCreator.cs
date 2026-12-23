@@ -62,8 +62,8 @@ namespace SparkSchemaCreator
             if (fastTree1.SelectedNode is StructType root)
                 return root;
 
-            if(SelectedElement is StructField field)
-                return field.StructParent;
+            if(SelectedElement is StructField field && field.DataType is StructType structType)
+                return structType;
 
             if(SelectedElement is NameWithDataType pairNode && pairNode.DataType is StructType structParent)
                 return structParent;
